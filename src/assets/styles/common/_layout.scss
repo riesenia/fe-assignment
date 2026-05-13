@@ -14,7 +14,8 @@
     --s-container-padding: 2rem;
 
     // fonts
-    --f-primary: system-ui, avenir, helvetica, arial, sans-serif;
+    --f-primary: 'Wix Madefor Display', system-ui, avenir, helvetica, arial, sans-serif; /* Titles */
+    --f-secondary: 'DM Sans', system-ui, avenir, helvetica, arial, sans-serif; /* Body text */
 }
 
 body {
