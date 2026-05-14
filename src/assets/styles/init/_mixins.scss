@@ -1,1 +1,21 @@
+@use "sass:map";
 @use "./variables" as *;
+
+// Media queries mixin (mobile-first)
+@mixin media($breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @include media("tablet") {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @include media("desktop") {
+        @content;
+    }
+}

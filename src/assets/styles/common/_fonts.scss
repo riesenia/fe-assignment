@@ -1,18 +1,15 @@
-@use "./../init" as *;
-
-
 /* Wix Madefor Display */
 @font-face {
-    font-family: 'Wix Madefor Display';
-    src: url('../../fonts/wixMade.woff2') format('woff2');
+    font-family: "Wix Madefor Display";
     font-style: normal;
+    src: url("../../fonts/wixMade.woff2") format("woff2");
     font-display: swap;
 }
 
 /* DM Sans */
 @font-face {
-    font-family: 'DM Sans';
-    src: url('../../fonts/dmSans.woff2') format('woff2');
+    font-family: "DM Sans";
     font-style: normal;
+    src: url("../../fonts/dmSans.woff2") format("woff2");
     font-display: swap;
 }

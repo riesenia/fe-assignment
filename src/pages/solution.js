@@ -1,5 +1,7 @@
 import { html } from "lit-html";
 import { loadData } from "../dataLoader.js";
+import solutionBannerImg from "../assets/images/solution/solutionBanner.jpg";
+import solutionBannerImgMobile from "../assets/images/solution/solutionBannerMobile.jpg";
 
 /**
  * Solution Page
@@ -20,7 +22,18 @@ const handleBannerClick = () => {
 // Solution main banner
 const solutionBanner = (banner) => html`
     <div class="c-solution-banner">
-        <div class="c-solution-banner__image"></div>
+        <div class="c-solution-banner__image">
+            <picture>
+                <source srcset="${solutionBannerImgMobile}" media="(max-width: 768px)" />
+                <img
+                    src="${solutionBannerImg}"
+                    alt="${banner.title || "Solution image description"}"
+                    class="c-img"
+                    loading="lazy"
+                    decoding="async"
+                />
+            </picture>
+        </div>
         <div class="c-solution-banner__overlay"></div>
         <div class="c-solution-banner__content">
             <h1 class="c-solution-banner__content__title">${banner.title}</h1>
