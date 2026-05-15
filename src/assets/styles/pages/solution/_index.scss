@@ -5,7 +5,17 @@
 @use "./solution_toast";
 
 .l-solution {
+    --margin-section: #{rem(20)};
+
     &__banner {
-        margin-bottom: 10rem;
+        margin-bottom: var(--margin-section);
+    }
+
+    @include tablet {
+        --margin-section: #{rem(40)};
+    }
+
+    @include desktop {
+        --margin-section: #{rem(100)};
     }
 }

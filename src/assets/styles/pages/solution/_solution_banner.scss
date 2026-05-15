@@ -4,12 +4,6 @@
     --solution-banner-padding: #{rem(24)};
     --solution-banner-height: #{rem(420)};
     --solution-banner-border-radius: 0;
-    --solution-banner-overlay-bg: linear-gradient(
-        90deg,
-        rgb(0 0 0 / 60%) 0%,
-        rgb(0 0 0 / 20%) 50%,
-        transparent 100%
-    );
     --solution-banner-text-color: var(--text-color-primary);
     --solution-banner-title-fz: #{rem(32)};
     --solution-banner-description-fz: #{rem(14)};
@@ -39,7 +33,7 @@
     &__overlay {
         position: absolute;
         inset: 0;
-        background: var(--solution-banner-overlay-bg);
+        background: var(--linear-gradient-bg);
     }
 
     &__content {

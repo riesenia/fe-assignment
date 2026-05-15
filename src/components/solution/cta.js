@@ -1,6 +1,7 @@
 import { html } from "lit-html";
 
 import * as Images from "../../assets/images/solution/cta/index.js";
+import { arrowIcon } from "../icons.js";
 
 export const solutionCta = (ctaBanner) => {
     const { solutionContentCtaMobile, solutionContentCtaDesktop } = Images;
@@ -27,24 +28,8 @@ export const solutionCta = (ctaBanner) => {
                 <div class="c-solution-cta__content__description">${ctaBanner.description}</div>
 
                 <button class="c-solution-cta__content__button" @click=${() => handleCtaClick()}>
-                    <span class="sc-text">${ctaBanner.ctaText}</span>
-
-                    <svg
-                        class="sc-icon"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            d="M4.16663 10H15.8333M15.8333 10L9.99996 4.16669M15.8333 10L9.99996 15.8334"
-                            stroke="currentColor"
-                            stroke-width="1.67"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
-                    </svg>
+                    <span class="btn-text">${ctaBanner.ctaText}</span>
+                    ${arrowIcon}
                 </button>
             </div>
         </div>

@@ -33,6 +33,14 @@
     // borders
     --border-radius-m: #{rem(4)};
     --border-radius-l: #{rem(8)};
+
+    //overlays
+    --linear-gradient-bg: linear-gradient(
+        90deg,
+        rgb(0 0 0 / 60%) 0%,
+        rgb(0 0 0 / 20%) 50%,
+        transparent 100%
+    );
 }
 
 body {
@@ -56,16 +64,10 @@ body {
     max-width: #{rem(1600)};
 
     &.is-shorter {
-        max-width: 132rem;
+        max-width: calc(#{rem(1320)} + var(--s-container-padding) * 2);
     }
 
     &.is-full-width {
         padding: 0;
-    }
-
-    @include tablet {
-    }
-
-    @include desktop {
     }
 }

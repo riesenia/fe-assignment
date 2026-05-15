@@ -1,5 +1,6 @@
 import { html } from "lit-html";
 import * as Images from "../../assets/images/solution/banner/index.js";
+import { arrowIcon } from "../icons.js";
 
 export const solutionBanner = (banner) => {
     const { solutionBannerDesktop, solutionBannerTablet, solutionBannerMobile } = Images;
@@ -27,22 +28,7 @@ export const solutionBanner = (banner) => {
                     @click=${() => handleBannerClick()}
                 >
                     <span class="btn-text">${banner.ctaText}</span>
-                    <svg
-                        class="btn-icon"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            d="M4.16663 10H15.8333M15.8333 10L9.99996 4.16669M15.8333 10L9.99996 15.8334"
-                            stroke="currentColor"
-                            stroke-width="1.67"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
-                    </svg>
+                    ${arrowIcon}
                 </button>
             </div>
         </div>

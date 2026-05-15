@@ -4,15 +4,38 @@
 @use "./product_card";
 
 .c-solution-content {
-    // display: flex;
-    gap: 0 2.4rem;
+    --solution-content-cta-width: #{rem(640)};
+    --solution-content-gap: #{rem(24)};
+    --solution-content-products-gap: #{rem(24)};
+    --solution-content-layout-gap: #{rem(20)};
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--solution-content-gap);
 
     &__cta {
-        width: 64rem;
+        width: 100%;
+
+        @include desktop {
+            max-width: var(--solution-content-cta-width);
+        }
     }
 
     &__products {
+        display: flex;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        gap: var(--solution-content-products-gap);
         flex: 1;
         min-width: 0;
+        margin-inline: calc(var(--solution-content-layout-gap) * -1);
+        padding-inline: var(--solution-content-layout-gap);
+
+        @include desktop {
+            padding-inline: var(--solution-content-products-gap);
+        }
+    }
+
+    @include desktop {
     }
 }
