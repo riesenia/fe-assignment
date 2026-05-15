@@ -19,3 +19,90 @@
         @content;
     }
 }
+
+@mixin wide {
+    @include media("wide") {
+        @content;
+    }
+}
+
+// Fonts
+@mixin font-primary(
+    $font-family: var(--f-primary),
+    $font-weight: 800,
+    $font-size: 2.4rem,
+    $line-height: 1.2,
+    $color: inherit
+) {
+    font-family: $font-family;
+    font-weight: $font-weight;
+    font-size: $font-size;
+    line-height: $line-height;
+    color: $color;
+}
+
+@mixin font-secondary(
+    $font-family: var(--f-secondary),
+    $font-weight: 400,
+    $font-size: 1.6rem,
+    $line-height: 1.4,
+    $color: inherit
+) {
+    font-family: $font-family;
+    font-weight: $font-weight;
+    font-size: $font-size;
+    line-height: $line-height;
+    color: $color;
+}
+
+// Buttons
+@mixin btn-primary(
+    $gap: 2rem,
+    $font-weight: 700,
+    $font-size: 1.3rem,
+    $font-family: var(--f-primary),
+    $line-height: 1,
+    $color: var(--text-color-primary),
+    $bg-color: var(--c-btn-bg),
+    $bg-color-hover: var(--c-btn-bg-hover),
+    $bg-color-active: var(--c-btn-bg-active),
+    $border-radius: var(--border-radius-m),
+    $padding: 1.6rem 2rem,
+    $icon-width: 1.8rem,
+    $icon-height: 1.8rem
+) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $gap;
+    padding: $padding;
+    color: $color;
+    background: $bg-color;
+    border-radius: $border-radius;
+    border: none;
+    transition: background 0.2s ease;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+        background: $bg-color-hover;
+    }
+
+    &:active {
+        background: $bg-color-active;
+    }
+
+    .btn-text {
+        font-family: $font-family;
+        font-size: $font-size;
+        font-weight: $font-weight;
+        white-space: nowrap;
+        line-height: 1;
+    }
+
+    .btn-icon {
+        flex-shrink: 0;
+        width: $icon-width;
+        height: $icon-height;
+    }
+}

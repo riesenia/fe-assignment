@@ -1,71 +1,66 @@
 @use "./../../init" as *;
 
 .c-solution-banner {
+    --solution-banner-padding: #{rem(24)};
+    --solution-banner-height: #{rem(420)};
+    --solution-banner-border-radius: 0;
+    --solution-banner-overlay-bg: linear-gradient(
+        90deg,
+        rgb(0 0 0 / 60%) 0%,
+        rgb(0 0 0 / 20%) 50%,
+        transparent 100%
+    );
+    --solution-banner-text-color: var(--text-color-primary);
+    --solution-banner-title-fz: #{rem(32)};
+    --solution-banner-description-fz: #{rem(14)};
+    --solution-banner-text-gap: #{rem(24)};
+    --solution-banner-content-width: #{rem(520)};
+
     position: relative;
-    height: 56.9rem;
+    display: flex;
+    align-items: flex-end;
+    min-height: var(--solution-banner-height);
     overflow: hidden;
-    border-radius: 0.8rem;
+    border-radius: var(--solution-banner-border-radius);
+    padding: var(--solution-banner-padding);
 
     &__image {
         position: absolute;
         inset: 0;
         background-color: var(--c-bg);
-        background-position: center;
-        background-size: cover;
-        border-radius: 0.8rem;
 
         img {
             object-fit: cover;
             width: 100%;
             height: 100%;
-
-            @include tablet {
-            }
-
-            @include desktop {
-            }
         }
     }
 
     &__overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-            90deg,
-            rgb(0 0 0 / 60%) 0%,
-            rgb(0 0 0 / 20%) 50%,
-            transparent 100%
-        );
-        border-radius: 0.8rem;
+        background: var(--solution-banner-overlay-bg);
     }
 
     &__content {
         position: relative;
+        max-width: var(--solution-banner-content-width);
         display: flex;
         flex-direction: column;
-        gap: 3.2rem;
         align-items: flex-start;
         justify-content: center;
-        height: 100%;
-        padding: 12.8rem 9.7rem;
-        color: #fff;
+        gap: var(--solution-banner-text-gap);
+        color: var(--solution-banner-text-color);
 
         &__title {
-            width: 52rem;
-            margin: 0;
-            font-family: "Wix Madefor Display", sans-serif;
-            font-size: 5.2rem;
-            font-weight: 800;
-            line-height: 1.25;
+            @include font-primary($font-size: var(--solution-banner-title-fz));
+            padding: 0;
         }
 
         &__description {
-            width: 52rem;
+            @include font-secondary($font-size: var(--solution-banner-description-fz));
             margin: 0;
-            font-family: "DM Sans", sans-serif;
-            font-size: 1.6rem;
-            font-weight: 400;
-            line-height: 1.4;
+            padding: 0;
 
             strong {
                 font-weight: 800;
@@ -73,38 +68,21 @@
         }
 
         &__button {
-            display: flex;
-            gap: 0.8rem;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.6rem 2rem;
-            color: #fff;
-            cursor: pointer;
-            background: #dd1969;
-            border: none;
-            border-radius: 0.4rem;
-            transition: background 0.2s ease;
-
-            &:hover {
-                background: #c01559;
-            }
-
-            &:active {
-                background: #a01249;
-            }
-
-            .sb-text {
-                font-family: "Wix Madefor Display", sans-serif;
-                font-size: 1.6rem;
-                font-weight: 700;
-                white-space: nowrap;
-            }
-
-            .sb-icon {
-                flex-shrink: 0;
-                width: 2rem;
-                height: 2rem;
-            }
+            @include btn-primary();
         }
+    }
+
+    @include tablet {
+        --solution-banner-padding: #{rem(32)};
+    }
+
+    @include desktop {
+        --solution-banner-padding: #{rem(128)} #{rem(97)};
+        --solution-banner-height: #{rem(569)};
+        --solution-banner-description-fz: #{rem(16)};
+    }
+
+    @include wide {
+        --solution-banner-border-radius: var(--border-radius-l);
     }
 }

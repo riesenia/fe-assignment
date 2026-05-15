@@ -1,9 +1,10 @@
 @use "./../../init" as *;
 
 @use "./solution_cta";
+@use "./product_card";
 
 .c-solution-content {
-    display: flex;
+    // display: flex;
     gap: 0 2.4rem;
 
     &__cta {
