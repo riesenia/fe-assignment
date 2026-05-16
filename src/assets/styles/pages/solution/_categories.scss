@@ -1,0 +1,212 @@
+@use "./../../init" as *;
+
+.c-solution-categories {
+    --solution-categories-gap: #{rem(10)};
+    --solution-categories-card-height: #{rem(300)};
+    --solution-categories-card-width: #{rem(260)};
+    --solution-categories-title-fz: #{rem(24)};
+    --solution-categories-title-margin-end: #{rem(16)};
+    --solution-categories-card-content-gap: #{rem(10)};
+    --solution-categories-card-content-padding: #{rem(20)};
+    --solution-categories-card-title-fz: #{rem(18)};
+    --solution-categories-card-count-fz: #{rem(11)};
+    --solution-categories-category-fz: #{rem(14)};
+    --solution-categories-subcategory-padding: #{rem(12)};
+    --solution-categories-subcategory-marker-width: #{rem(8)};
+    --solution-categories-subcategory-columns-gap: #{rem(40)};
+    --solution-categories-card-link-fz: #{rem(15)};
+
+    padding: 0;
+
+    &__title {
+        @include font-primary(
+            $font-size: var(--solution-categories-title-fz),
+            $color: var(--c-light-black)
+        );
+        margin-block-end: var(--solution-categories-title-margin-end);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-auto-rows: minmax(var(--solution-categories-card-width), auto);
+        gap: var(--solution-categories-gap);
+        align-items: stretch;
+    }
+
+    &__card {
+        @include absolute-overlay;
+
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: var(--solution-categories-card-height);
+        overflow: hidden;
+        color: var(--color-text-light);
+        background-color: var(--color-primary-dark);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        border-radius: var(--border-radius-l);
+
+        &__image {
+            @include background-image;
+        }
+
+        &__content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--solution-categories-card-content-gap);
+            padding: var(--solution-categories-card-content-padding);
+            color: var(--c-white);
+        }
+
+        &__title-text {
+            @include font-primary($font-size: var(--solution-categories-card-title-fz));
+            position: relative;
+
+            &::after {
+                @include font-secondary(
+                    $font-size: var(--solution-categories-card-count-fz),
+                    $font-weight: 700,
+                    $line-height: 1
+                );
+                content: attr(data-count);
+                display: inline-block;
+                padding: #{rem(4)};
+                background: var(--c-pink);
+                border-radius: #{rem(10)};
+                margin-inline-start: #{rem(8)};
+                transform: translateY(-6px);
+            }
+        }
+
+        &__cta {
+            @include link;
+            @include font-secondary(
+                $font-size: var(--solution-categories-card-link-fz),
+                $font-weight: 700,
+                $line-height: 1.2,
+                $color: inherit
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            column-gap: #{rem(5)};
+        }
+    }
+
+    &__subcategories {
+        list-style: none;
+
+        @include desktop {
+            columns: 2 #{rem(130)};
+            column-gap: var(--solution-categories-subcategory-columns-gap);
+        }
+    }
+
+    &__subcategory {
+        @include font-secondary(
+            $font-size: var(--solution-categories-category-fz),
+            $font-weight: 500,
+            $line-height: 1.8
+        );
+        position: relative;
+        padding-inline-start: var(--solution-categories-subcategory-padding);
+        break-inside: avoid;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0;
+            inset-block-end: 50%;
+            width: var(--solution-categories-subcategory-marker-width);
+            height: #{rem(2)};
+            background: var(--c-pink);
+        }
+    }
+
+    &__subcategory__link {
+        @include link;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    @include desktop {
+        --solution-categories-card-height: #{rem(404)};
+        --solution-categories-title-fz: #{rem(40)};
+        --solution-categories-title-margin-end: #{rem(40)};
+        --solution-categories-gap: #{rem(20)};
+        --solution-categories-card-content-gap: #{rem(16)};
+        --solution-categories-card-content-padding: #{rem(32)};
+        --solution-categories-category-fz: #{rem(16)};
+        --solution-categories-subcategory-padding: #{rem(24)};
+        --solution-categories-subcategory-marker-width: #{rem(12)};
+        --solution-categories-card-title-fz: #{rem(24)};
+
+        &__grid {
+            grid-template-columns: repeat(66, minmax(0, 1fr));
+            grid-auto-rows: auto;
+            column-gap: 0;
+        }
+        &__card {
+            &:nth-child(10n + 1) {
+                grid-column: 1 / span 17;
+            }
+
+            &:nth-child(10n + 2) {
+                grid-column: 19 / span 30;
+            }
+
+            &:nth-child(10n + 3) {
+                grid-column: 1 / span 30;
+            }
+
+            &:nth-child(10n + 4) {
+                grid-column: 32 / span 17;
+            }
+
+            &:nth-child(10n + 5) {
+                grid-column: 50 / span 17;
+                grid-row-end: span 2;
+            }
+
+            &:nth-child(10n + 6) {
+                grid-row: span 2;
+                grid-column: 1 / span 17;
+            }
+
+            &:nth-child(10n + 7) {
+                grid-column: 19 / span 30;
+            }
+
+            &:nth-child(10n + 8) {
+                grid-column: 50 / span 17;
+            }
+
+            &:nth-child(10n + 9) {
+                grid-column: 19 / span 17;
+            }
+
+            &:nth-child(10n + 10) {
+                grid-column: 37 / span 30;
+            }
+
+            @for $i from 0 through 10 {
+                $element-number: (10 * $i) + 5; // 5, 15, 25, 35, 45...
+                $start-row: (4 * $i) + 1; // 1, 5, 9, 13, 17...
+
+                &:nth-child(#{$element-number}) {
+                    grid-row-start: $start-row;
+                }
+            }
+        }
+    }
+}

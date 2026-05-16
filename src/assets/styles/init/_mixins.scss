@@ -35,8 +35,8 @@
     $color: inherit
 ) {
     font-family: $font-family;
-    font-weight: $font-weight;
     font-size: $font-size;
+    font-weight: $font-weight;
     line-height: $line-height;
     color: $color;
 }
@@ -49,8 +49,8 @@
     $color: inherit
 ) {
     font-family: $font-family;
-    font-weight: $font-weight;
     font-size: $font-size;
+    font-weight: $font-weight;
     line-height: $line-height;
     color: $color;
 }
@@ -63,25 +63,25 @@
     $font-family: var(--f-primary),
     $line-height: 1,
     $color: var(--text-color-primary),
-    $bg-color: var(--c-btn-bg),
-    $bg-color-hover: var(--c-btn-bg-hover),
-    $bg-color-active: var(--c-btn-bg-active),
+    $bg-color: var(--c-pink),
+    $bg-color-hover: var(--c-pink-hover),
+    $bg-color-active: var(--c-pink-active),
     $border-radius: var(--border-radius-m),
     $padding: 1.6rem 2rem,
     $icon-width: 2rem,
     $icon-height: 2rem
 ) {
     display: flex;
+    gap: $gap;
     align-items: center;
     justify-content: space-between;
-    gap: $gap;
     padding: $padding;
     color: $color;
-    background: $bg-color;
-    border-radius: $border-radius;
-    border: none;
-    transition: background 0.2s ease;
     cursor: pointer;
+    background: $bg-color;
+    border: none;
+    border-radius: $border-radius;
+    transition: background 0.2s ease;
 
     &:hover,
     &:focus {
@@ -96,13 +96,51 @@
         font-family: $font-family;
         font-size: $font-size;
         font-weight: $font-weight;
-        white-space: nowrap;
         line-height: 1;
+        white-space: nowrap;
     }
 
     .btn-icon {
         flex-shrink: 0;
         width: $icon-width;
         height: $icon-height;
+    }
+}
+
+// Link
+@mixin link {
+    color: inherit;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--c-pink-hover);
+    }
+
+    &:active {
+        color: var(--c-pink-active);
+    }
+}
+
+// Overlay
+@mixin absolute-overlay {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--linear-gradient-bg);
+    }
+}
+
+// Background image
+@mixin background-image {
+    position: absolute;
+    inset: 0;
+    background-color: var(--c-bg);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 }

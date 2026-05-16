@@ -7,7 +7,7 @@ export const solutionCta = (ctaBanner) => {
     const { solutionContentCtaMobile, solutionContentCtaDesktop } = Images;
 
     return html`
-        <div class="c-solution-cta">
+        <section class="c-solution-cta">
             <div class="c-solution-cta__image">
                 <picture>
                     <source srcset="${solutionContentCtaMobile}" media="(max-width: 768px)" />
@@ -20,8 +20,6 @@ export const solutionCta = (ctaBanner) => {
                 </picture>
             </div>
 
-            <div class="c-solution-cta__overlay"></div>
-
             <div class="c-solution-cta__content">
                 <h2 class="c-solution-cta__content__title">${ctaBanner.title}</h2>
 
@@ -32,7 +30,7 @@ export const solutionCta = (ctaBanner) => {
                     ${arrowIcon}
                 </button>
             </div>
-        </div>
+        </section>
     `;
 };
 

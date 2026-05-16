@@ -1,8 +1,5 @@
 @use "./../../init" as *;
 
-@use "./solution_cta";
-@use "./product_card";
-
 .c-solution-content {
     --solution-content-cta-width: #{rem(640)};
     --solution-content-gap: #{rem(24)};
@@ -23,13 +20,13 @@
 
     &__products {
         display: flex;
+        flex: 1;
+        gap: var(--solution-content-products-gap);
+        min-width: 0;
+        padding-inline: var(--solution-content-layout-gap);
+        margin-inline: calc(var(--solution-content-layout-gap) * -1);
         overflow-y: hidden;
         scrollbar-width: none;
-        gap: var(--solution-content-products-gap);
-        flex: 1;
-        min-width: 0;
-        margin-inline: calc(var(--solution-content-layout-gap) * -1);
-        padding-inline: var(--solution-content-layout-gap);
 
         @include desktop {
             padding-inline: var(--solution-content-products-gap);

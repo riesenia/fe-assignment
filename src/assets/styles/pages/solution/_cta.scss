@@ -2,52 +2,40 @@
 
 .c-solution-cta {
     --solution-cta-height: #{rem(540)};
-    --solution-cta-padding: #{rem(48)};
+    --solution-cta-padding: #{rem(24)};
     --solution-cta-content-width: #{rem(420)};
     --solution-cta-text-gap: #{rem(24)};
     --solution-cta-text-color: var(--text-color-primary);
-    --solution-cta-title-fz: #{rem(35)};
-    --solution-cta-description-fz: #{rem(16)};
+    --solution-cta-title-fz: #{rem(30)};
+    --solution-cta-description-fz: #{rem(14)};
     --solution-cta-description-lh: 1.6;
 
     position: relative;
     display: flex;
     align-items: flex-end;
     min-height: var(--solution-cta-height);
+    padding: var(--solution-cta-padding);
     overflow: hidden;
     border-radius: var(--border-radius-l);
-    padding: var(--solution-cta-padding);
 
     &__image {
-        position: absolute;
-        inset: 0;
-        background-color: var(--c-bg);
-
-        img {
-            object-fit: cover;
-            width: 100%;
-            height: 100%;
-        }
-    }
-
-    &__overlay {
-        position: absolute;
-        inset: 0;
-        background: var(--linear-gradient-bg);
+        @include background-image;
+        @include absolute-overlay;
     }
 
     &__content {
         position: relative;
-        max-width: var(--solution-cta-content-width);
         display: flex;
         flex-direction: column;
+        gap: var(--solution-cta-text-gap);
         align-items: flex-start;
         justify-content: center;
-        gap: var(--solution-cta-text-gap);
+        max-width: var(--solution-cta-content-width);
         color: var(--solution-cta-text-color);
 
         &__title {
             @include font-primary($font-size: var(--solution-cta-title-fz));
+
             padding: 0;
         }
 
@@ -56,8 +44,9 @@
                 $font-size: var(--solution-cta-description-fz),
                 $line-height: var(--solution-cta-description-lh)
             );
-            margin: 0;
+
             padding: 0;
+            margin: 0;
 
             strong {
                 font-weight: 800;
@@ -67,5 +56,11 @@
         &__button {
             @include btn-primary($gap: #{rem(5)}, $font-size: #{rem(16)}, $line-height: 1);
         }
+    }
+
+    @include desktop {
+        --solution-cta-title-fz: #{rem(35)};
+        --solution-cta-description-fz: #{rem(16)};
+        --solution-cta-padding: #{rem(48)};
     }
 }

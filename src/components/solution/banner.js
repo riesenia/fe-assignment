@@ -19,7 +19,6 @@ export const solutionBanner = (banner) => {
                     />
                 </picture>
             </div>
-            <div class="c-solution-banner__overlay"></div>
             <div class="c-solution-banner__content">
                 <h1 class="c-solution-banner__content__title">${banner.title}</h1>
                 <div class="c-solution-banner__content__description">${banner.description}</div>

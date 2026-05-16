@@ -1,0 +1,27 @@
+@use "./../../init" as *;
+
+.l-solution {
+    --margin-section: #{rem(30)};
+    --margin-section-content: #{rem(30)};
+
+    &__banner {
+        margin-block-end: var(--margin-section);
+    }
+
+    &__content {
+        margin-block-end: var(--margin-section-content);
+    }
+
+    &__categories {
+        margin-block-end: var(--margin-section);
+    }
+
+    @include tablet {
+        --margin-section: #{rem(60)};
+    }
+
+    @include desktop {
+        --margin-section: #{rem(100)};
+        --margin-section-content: #{rem(80)};
+    }
+}

@@ -1,21 +1,7 @@
 @use "./../../init" as *;
 
-@use "./solution_banner";
-@use "./solution_content";
-@use "./solution_toast";
-
-.l-solution {
-    --margin-section: #{rem(20)};
-
-    &__banner {
-        margin-bottom: var(--margin-section);
-    }
-
-    @include tablet {
-        --margin-section: #{rem(40)};
-    }
-
-    @include desktop {
-        --margin-section: #{rem(100)};
-    }
-}
+@use "./banner";
+@use "./content";
+@use "./cta";
+@use "./categories";
+@use "./layout";

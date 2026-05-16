@@ -9,12 +9,12 @@
     // project colors
     --c-font: var(--c-black);
     --c-bg: #f5f5f5;
-    --c-btn-bg: #dd1969;
-    --c-btn-bg-hover: #c01559;
-    --c-btn-bg-active: #a01249;
+    --c-pink: #dd1969;
+    --c-pink-hover: #c01559;
+    --c-pink-active: #a01249;
     --c-star-yellow: #f5d40e;
     --c-light-grey: #f1f0f6;
-    --c-cku-grey: #555555;
+    --c-cku-grey: #555;
     --c-light-black: #070216;
     --c-green: #149721;
     --c-purple: #7d2f78;
@@ -34,7 +34,7 @@
     --border-radius-m: #{rem(4)};
     --border-radius-l: #{rem(8)};
 
-    //overlays
+    // overlays
     --linear-gradient-bg: linear-gradient(
         90deg,
         rgb(0 0 0 / 60%) 0%,
@@ -59,9 +59,9 @@ body {
 }
 
 .l-container {
-    margin: 0 auto;
-    padding: 0 var(--s-container-padding);
     max-width: #{rem(1600)};
+    padding: 0 var(--s-container-padding);
+    margin: 0 auto;
 
     &.is-shorter {
         max-width: calc(#{rem(1320)} + var(--s-container-padding) * 2);

@@ -1,10 +1,10 @@
-@use "./../../init" as *;
+@use "./../init" as *;
 
 .c-product-card {
     --product-card-width: #{rem(316)};
     --product-card-padding: #{rem(32)} #{rem(24)};
     --product-card-border: #{rem(1)} solid var(--c-light-grey);
-    --product-card-shadow: 0 #{rem(4)} #{rem(8)} 0 rgba(0, 0, 0, 0.12);
+    --product-card-shadow: 0 #{rem(4)} #{rem(8)} 0 rgb(0 0 0 / 12%);
     --product-card-gap: #{rem(30)};
     --product-card-image-height: #{rem(196)};
     --product-card-badges-gap: #{rem(4)};
@@ -19,7 +19,7 @@
     --product-card-rating-svg: 'data:image/svg+xml;utf8,<svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.50052 10.4607L2.47747 13L3.54012 8.19325L0 4.94325L4.66558 4.537L6.50052 0L8.33442 4.537L13 4.94325L9.45988 8.19325L10.5225 13L6.50052 10.4607Z"/></svg>';
     --product-card-sku-color: var(--c-cku-grey);
     --product-card-price-sale-color: var(--c-light-black);
-    --product-card-price-original-color: var(--c-btn-bg);
+    --product-card-price-original-color: var(--c-pink);
     --product-card-price-no-vat-color: var(--c-cku-grey);
     --product-card-stock-color: var(--c-green);
     --product-card-badge-color: var(--c-white);
@@ -31,23 +31,24 @@
     --product-card-quantity-btn-weight: #{rem(2)};
 
     position: relative;
-    max-width: var(--product-card-width);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: var(--product-card-padding);
     gap: var(--product-card-gap);
-    box-shadow: var(--product-card-shadow);
+    justify-content: space-between;
+    max-width: var(--product-card-width);
+    padding: var(--product-card-padding);
     border: var(--product-card-border);
     border-radius: var(--border-radius-m);
+    box-shadow: var(--product-card-shadow);
 
     &__link {
-        background-color: var(--c-bg);
         height: var(--product-card-image-height);
+        background-color: var(--c-bg);
+
         img {
-            object-fit: cover;
             width: 100%;
             height: 100%;
+            object-fit: cover;
         }
     }
 
@@ -65,8 +66,8 @@
 
     &__rating {
         display: flex;
-        align-items: center;
         gap: var(--product-card-rating-star-gap);
+        align-items: center;
 
         &__stars {
             width: calc(
@@ -74,13 +75,6 @@
                     (var(--product-card-rating-star-gap) * 4)
             );
             height: var(--product-card-rating-star-size);
-
-            mask-image: url('data:image/svg+xml;utf8,<svg width="13" height="13" viewBox="0 0 13 13" fill="black" xmlns="http://www.w3.org/2000/svg"><path d="M6.50052 10.4607L2.47747 13L3.54012 8.19325L0 4.94325L4.66558 4.537L6.50052 0L8.33442 4.537L13 4.94325L9.45988 8.19325L10.5225 13L6.50052 10.4607Z"/></svg>');
-            mask-size: calc(
-                    var(--product-card-rating-star-size) + var(--product-card-rating-star-gap)
-                )
-                var(--product-card-rating-star-size);
-            mask-repeat: repeat-x;
             background: linear-gradient(
                 90deg,
                 var(--product-card-rating-star-color-active)
@@ -88,6 +82,12 @@
                 var(--product-card-rating-star-color-inactive)
                     calc(var(--product-card-rating) / 5 * 100%)
             );
+            mask-image: url('data:image/svg+xml;utf8,<svg width="13" height="13" viewBox="0 0 13 13" fill="black" xmlns="http://www.w3.org/2000/svg"><path d="M6.50052 10.4607L2.47747 13L3.54012 8.19325L0 4.94325L4.66558 4.537L6.50052 0L8.33442 4.537L13 4.94325L9.45988 8.19325L10.5225 13L6.50052 10.4607Z"/></svg>');
+            mask-repeat: repeat-x;
+            mask-size: calc(
+                    var(--product-card-rating-star-size) + var(--product-card-rating-star-gap)
+                )
+                var(--product-card-rating-star-size);
         }
 
         &__reviews {
@@ -125,6 +125,7 @@
                 $line-height: 1,
                 $color: var(--product-card-price-sale-color)
             );
+
             text-decoration: line-through;
         }
 
@@ -158,12 +159,12 @@
 
     &__badges {
         position: absolute;
-        inset-inline: #{rem(12)} #{rem(82)};
         inset-block-start: #{rem(12)};
+        inset-inline: #{rem(12)} #{rem(82)};
         display: flex;
-        align-items: flex-start;
-        gap: var(--product-card-badges-gap);
         flex-wrap: wrap;
+        gap: var(--product-card-badges-gap);
+        align-items: flex-start;
     }
 
     &__badge {
@@ -174,9 +175,9 @@
             $color: var(--product-card-badge-color)
         );
 
-        border-radius: var(--border-radius-m);
         padding: var(--product-card-badge-padding);
         background-color: var(--product-card-badge-bg);
+        border-radius: var(--border-radius-m);
 
         &--discount {
             --product-card-badge-bg: var(--c-purple);
@@ -189,27 +190,27 @@
 
     &__add-button {
         position: absolute;
-        inset-inline-end: #{rem(12)};
         inset-block-start: #{rem(12)};
+        inset-inline-end: #{rem(12)};
+        z-index: 1;
         display: flex;
+        flex-wrap: wrap;
+        gap: var(--product-card-add-btn-gap);
         align-items: center;
         justify-content: flex-end;
-        gap: var(--product-card-add-btn-gap);
-        flex-wrap: wrap;
-        z-index: 1;
 
         &__btn {
             width: var(--product-card-add-btn-size);
             height: var(--product-card-add-btn-size);
-            border: none;
-            background: var(--c-light-grey);
-            border-radius: var(--border-radius-m);
             cursor: pointer;
+            background: var(--c-light-grey);
+            border: none;
+            border-radius: var(--border-radius-m);
         }
 
         @include desktop {
-            opacity: 0;
             visibility: hidden;
+            opacity: 0;
             transition:
                 opacity 0.2s ease,
                 visibility 0.2s;
@@ -218,29 +219,29 @@
 
     &__actions {
         display: flex;
-        align-items: center;
         gap: #{rem(16)};
+        align-items: center;
     }
 
     &__quantity {
         display: flex;
-        align-items: center;
         gap: var(--product-card-quantity-gap);
+        align-items: center;
 
         &__btn {
             position: relative;
-            background: none;
-            height: var(--product-card-quantity-btn-height);
-            width: var(--product-card-quantity-btn-width);
             display: flex;
             align-items: center;
             justify-content: center;
-            border: none;
+            width: var(--product-card-quantity-btn-width);
+            height: var(--product-card-quantity-btn-height);
             cursor: pointer;
+            background: none;
+            border: none;
 
             &:disabled {
-                opacity: 0.3;
                 cursor: not-allowed;
+                opacity: 0.3;
             }
 
             &:hover:not(:disabled) {
@@ -259,15 +260,16 @@
                 $font-weight: 600,
                 $color: var(--c-light-black)
             );
-            min-width: #{rem(46)};
-            height: #{rem(44)};
-            border: var(--product-card-border);
-            border-radius: var(--border-radius-m);
-            padding: #{rem(6)};
+
             display: flex;
             align-items: center;
             justify-content: center;
+            min-width: #{rem(46)};
+            height: #{rem(44)};
+            padding: #{rem(6)};
             color: var(--c-text-primary);
+            border: var(--product-card-border);
+            border-radius: var(--border-radius-m);
         }
     }
 
@@ -289,8 +291,8 @@
         &:hover,
         &:focus-within {
             .c-product-card__add-button {
-                opacity: 1;
                 visibility: visible;
+                opacity: 1;
             }
         }
     }
