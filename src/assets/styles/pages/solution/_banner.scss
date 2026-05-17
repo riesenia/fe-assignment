@@ -6,9 +6,10 @@
     --solution-banner-border-radius: 0;
     --solution-banner-text-color: var(--text-color-primary);
     --solution-banner-title-fz: #{rem(32)};
+    --solution-banner-cta-fz: #{rem(13)};
     --solution-banner-description-fz: #{rem(14)};
     --solution-banner-text-gap: #{rem(24)};
-    --solution-banner-content-width: #{rem(520)};
+    --solution-banner-content-width: #{rem(500)};
 
     position: relative;
     display: flex;
@@ -50,7 +51,7 @@
         }
 
         &__button {
-            @include btn-primary;
+            @include btn-primary($font-size: var(--solution-banner-cta-fz));
         }
     }
 
@@ -62,6 +63,9 @@
         --solution-banner-padding: #{rem(128)} #{rem(97)};
         --solution-banner-height: #{rem(569)};
         --solution-banner-description-fz: #{rem(16)};
+        --solution-banner-title-fz: #{rem(52)};
+        --solution-banner-cta-fz: #{rem(16)};
+        --solution-banner-text-gap: #{rem(32)};
     }
 
     @include wide {

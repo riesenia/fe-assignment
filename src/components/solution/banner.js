@@ -22,20 +22,11 @@ export const solutionBanner = (banner) => {
             <div class="c-solution-banner__content">
                 <h1 class="c-solution-banner__content__title">${banner.title}</h1>
                 <div class="c-solution-banner__content__description">${banner.description}</div>
-                <button
-                    class="c-solution-banner__content__button"
-                    @click=${() => handleBannerClick()}
-                >
+                <a class="c-solution-banner__content__button" href="#c-solution-content-products">
                     <span class="btn-text">${banner.ctaText}</span>
                     ${arrowIcon}
-                </button>
+                </a>
             </div>
         </div>
     `;
-};
-
-// Banner button click handler
-const handleBannerClick = () => {
-    console.log("Banner button clicked");
-    // TODO: Navigate to products or filter
 };

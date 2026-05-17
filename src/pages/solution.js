@@ -32,7 +32,7 @@ export const renderSolutionPage = (data) => {
                             ${data.ctaBanner ? solutionCta(data.ctaBanner) : html``}
                         </div>
 
-                        <div class="c-solution-content__products">
+                        <div id="c-solution-content-products" class="c-solution-content__products">
                             ${data.products?.map((p) => productCard(p))}
                         </div>
                     </div>

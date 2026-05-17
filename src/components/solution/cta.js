@@ -2,6 +2,7 @@ import { html } from "lit-html";
 
 import * as Images from "../../assets/images/solution/cta/index.js";
 import { arrowIcon } from "../icons.js";
+import { openModal } from "../subscriptionModal.js";
 
 export const solutionCta = (ctaBanner) => {
     const { solutionContentCtaMobile, solutionContentCtaDesktop } = Images;
@@ -36,6 +37,5 @@ export const solutionCta = (ctaBanner) => {
 
 // CTA button click handler
 const handleCtaClick = () => {
-    console.log("CTA button clicked");
-    // TODO: Implement email form/modal
+    openModal();
 };

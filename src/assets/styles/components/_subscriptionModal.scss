@@ -1,0 +1,229 @@
+@use "./../init" as *;
+
+.c-subscription-modal {
+    --subscription-modal-close-btn-size: #{rem(26)};
+    --subscription-modal-close-btn-padding: #{rem(5)};
+    --subscription-modal-close-btn-fill: var(--c-light-black);
+    --subscription-modal-close-btn-position: #{rem(16)};
+    --subscription-modal-content-gap: #{rem(20)};
+    --subscription-modal-content-padding: #{rem(20)};
+    --subscription-modal-dialog-width: #{rem(588)};
+    --subscription-modal-field-width: 100%;
+    --subscription-modal-row-gap: #{rem(16)};
+    --subscription-modal-submit-btn-margin: #{rem(16)};
+    --subscription-modal-label-fz: #{rem(12)};
+
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+
+    &--open {
+        opacity: 1;
+        pointer-events: auto;
+
+        .c-subscription-modal__dialog {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: var(--c-black);
+        opacity: 50%;
+        backdrop-filter: blur(0px);
+        z-index: 1500;
+    }
+
+    &__dialog {
+        position: relative;
+        z-index: 1501;
+        width: 100%;
+        width: calc(100vw - var(--subscription-modal-content-padding) * 2);
+        max-width: var(--subscription-modal-dialog-width);
+        background: var(--c-white);
+        border-radius: var(--border-radius-m);
+        overflow-y: auto;
+        transform: scale(0.95);
+        opacity: 0;
+        transition:
+            transform 0.3s ease,
+            opacity 0.3s ease;
+    }
+
+    &__close {
+        position: absolute;
+        top: var(--subscription-modal-close-btn-position);
+        right: var(--subscription-modal-close-btn-position);
+        z-index: 1502;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--subscription-modal-close-btn-size);
+        height: var(--subscription-modal-close-btn-size);
+        padding: var(--subscription-modal-close-btn-padding);
+        background: transparent;
+        border: none;
+        color: var(--c-font);
+        cursor: pointer;
+        transition: color 0.2s ease;
+
+        svg {
+            fill: var(--subscription-modal-close-btn-fill);
+            width: 100%;
+            height: 100%;
+        }
+
+        &:hover,
+        &:focus-within {
+            --subscription-modal-close-btn-fill: var(--c-cku-grey);
+            color: var(--c-pink);
+            outline: none;
+        }
+
+        &:active {
+            opacity: 0.3;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        column-gap: var(--subscription-modal-content-gap);
+        padding: var(--subscription-modal-content-padding);
+    }
+
+    &__header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        column-gap: #{rem(24)};
+    }
+
+    &__title {
+        @include font-primary(
+            $font-size: #{rem(24)},
+            $line-height: 1.4,
+            $color: var(--c-light-black)
+        );
+    }
+
+    &__subtitle {
+        @include font-secondary($font-size: #{rem(14)}, $line-height: 1.5, $color: var(--c-pink));
+        flex-shrink: 0;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--subscription-modal-content-gap);
+    }
+
+    &__row {
+        display: flex;
+        flex-direction: column;
+        gap: var(--subscription-modal-content-gap);
+
+        @include desktop {
+            --subscription-modal-field-width: 50%;
+
+            gap: var(--subscription-modal-row-gap);
+            flex-direction: row;
+
+            &--button {
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+    }
+
+    &__field {
+        width: var(--subscription-modal-field-width);
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: #{rem(4)};
+    }
+
+    &__label {
+        @include font-secondary(
+            $font-size: var(--subscription-modal-label-fz),
+            $font-weight: 700,
+            $line-height: 1.5,
+            $color: var(--c-font)
+        );
+    }
+
+    &__required {
+        color: var(--c-pink);
+    }
+
+    &__input,
+    &__select {
+        @include font-secondary($font-size: #{rem(14)}, $line-height: 1, $color: var(--c-font));
+        @include text-input;
+    }
+
+    &__select {
+        position: relative;
+        padding-right: #{rem(40)};
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="13" height="7" viewBox="0 0 13 7" fill="none"><path d="M12.2108 0.960782L6.58578 6.58578C6.53354 6.63808 6.4715 6.67957 6.40322 6.70788C6.33493 6.73618 6.26173 6.75075 6.18781 6.75075C6.11389 6.75075 6.0407 6.73618 5.97241 6.70788C5.90412 6.67957 5.84208 6.63808 5.78984 6.58578L0.164844 0.960782C0.0592961 0.855234 0 0.71208 0 0.562813C0 0.413545 0.0592961 0.270392 0.164844 0.164844C0.270392 0.0592959 0.413546 0 0.562813 0C0.71208 0 0.855234 0.0592959 0.960781 0.164844L6.18781 5.39258L11.4148 0.164844C11.4671 0.112582 11.5292 0.0711253 11.5974 0.0428413C11.6657 0.0145573 11.7389 0 11.8128 0C11.8867 0 11.9599 0.0145573 12.0282 0.0428413C12.0965 0.0711253 12.1585 0.112582 12.2108 0.164844C12.263 0.217106 12.3045 0.27915 12.3328 0.347433C12.3611 0.415717 12.3756 0.488903 12.3756 0.562813C12.3756 0.636722 12.3611 0.709908 12.3328 0.778192C12.3045 0.846475 12.263 0.90852 12.2108 0.960782Z" fill="%23dd1969"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right #{rem(12)} center;
+    }
+
+    &__error {
+        @include font-secondary($font-size: #{rem(12)}, $line-height: 1.4, $color: var(--c-pink));
+        margin: 0;
+    }
+
+    &__privacy {
+        @include font-secondary(
+            $font-size: #{rem(14)},
+            $line-height: 1.5,
+            $color: var(--c-light-black)
+        );
+
+        a {
+            color: var(--c-pink);
+            text-decoration: none;
+            transition: text-decoration 0.2s ease;
+
+            &:hover,
+            &:focus-within {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__button {
+        @include btn-primary(
+            $gap: #{rem(5)},
+            $font-size: #{rem(16)},
+            $line-height: 1,
+            $padding: #{rem(16)} #{rem(32)}
+        );
+        justify-content: center;
+        align-self: center;
+        align-items: center;
+        margin-block-start: var(--subscription-modal-submit-btn-margin);
+    }
+
+    @include desktop {
+        --subscription-modal-content-gap: #{rem(32)};
+        --subscription-modal-content-padding: #{rem(40)};
+        --subscription-modal-submit-btn-margin: 0;
+        --subscription-modal-label-fz: #{rem(15)};
+    }
+}
+
+html:has(.c-subscription-modal--open) {
+    overflow: hidden;
+}
