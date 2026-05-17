@@ -23,7 +23,7 @@ export const solutionBanner = (banner) => {
                 <h1 class="c-solution-banner__content__title">${banner.title}</h1>
                 <div class="c-solution-banner__content__description">${banner.description}</div>
                 <a class="c-solution-banner__content__button" href="#c-solution-content-products">
-                    <span class="btn-text">${banner.ctaText}</span>
+                    <span class="btn-text">${banner.ctaText || "Go to products"}</span>
                     ${arrowIcon}
                 </a>
             </div>

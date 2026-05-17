@@ -36,6 +36,7 @@
 
         &__title {
             @include font-primary($font-size: var(--solution-banner-title-fz));
+
             padding: 0;
         }
 

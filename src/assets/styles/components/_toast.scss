@@ -13,6 +13,7 @@
 
     &__item {
         @include font-secondary($font-size: #{rem(14)}, $line-height: 1.4, $color: var(--c-white));
+
         min-width: #{rem(260)};
         max-width: calc(100vw - #{rem(32)});
         padding: #{rem(12)} #{rem(16)};

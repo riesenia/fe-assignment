@@ -11,7 +11,6 @@ export const renderSolutionPage = (data) => {
         return html`<div class="l-solution">Loading...</div>`;
     }
 
-    console.log("data:\n", data);
     console.log("data.banner:\n", data.banner);
     console.log("data.ctaBanner:\n", data.ctaBanner);
     console.log("data.products:\n", data.products);

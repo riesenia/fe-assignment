@@ -77,12 +77,12 @@
     justify-content: space-between;
     padding: $padding;
     color: $color;
+    text-decoration: none;
     cursor: pointer;
     background: $bg-color;
     border: none;
     border-radius: $border-radius;
     transition: background 0.2s ease;
-    text-decoration: none;
 
     &:hover,
     &:focus {
@@ -126,9 +126,9 @@
 // Overlay
 @mixin absolute-overlay {
     &::after {
-        content: "";
         position: absolute;
         inset: 0;
+        content: "";
         background: var(--linear-gradient-bg);
     }
 }
@@ -148,21 +148,21 @@
 
 @mixin text-input($padding: 1rem 1.5rem, $padding-desktop: 1.5rem 2rem) {
     padding: $padding;
+    appearance: none;
+    background: var(--c-white);
     border: 0.1rem solid var(--c-middle-grey);
     border-radius: var(--border-radius-m);
-    background: var(--c-white);
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
-    appearance: none;
 
     &::placeholder {
         color: var(--c-cku-grey);
     }
 
     &:focus {
-        outline: none;
         border-color: var(--c-pink);
+        outline: none;
     }
 
     &--error,

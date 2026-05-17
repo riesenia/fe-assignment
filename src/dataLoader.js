@@ -87,7 +87,7 @@ export const loadData = async () => {
         setCachedData(data);
 
         // return data;
-        return CONFIG.MOCKS;
+        return data;
     } catch (error) {
         console.error("[Data Loader] Failed to load data from API:", error);
         throw error;

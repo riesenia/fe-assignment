@@ -27,7 +27,7 @@ export const solutionCta = (ctaBanner) => {
                 <div class="c-solution-cta__content__description">${ctaBanner.description}</div>
 
                 <button class="c-solution-cta__content__button" @click=${() => handleCtaClick()}>
-                    <span class="btn-text">${ctaBanner.ctaText}</span>
+                    <span class="btn-text">${ctaBanner.ctaText || "Get the offer"}</span>
                     ${arrowIcon}
                 </button>
             </div>
